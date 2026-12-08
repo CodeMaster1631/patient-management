@@ -2,6 +2,7 @@ package com.pm.patientservice.service;
 
 import com.pm.patientservice.dto.PatientRequestDto;
 import com.pm.patientservice.dto.PatientResponseDto;
+import com.pm.patientservice.exception.EmailAlreadyExistsException;
 import com.pm.patientservice.mapper.PatientMapper;
 import com.pm.patientservice.model.Patient;
 import com.pm.patientservice.repo.PatientRepo;
@@ -24,6 +25,9 @@ public class PatientService {
     }
 
     public PatientResponseDto createPatient(PatientRequestDto requestDto) {
+        if (patientRepo.existsByEmail(requestDto.getEmail())) {
+            throw new EmailAlreadyExistsException("Email already exists: " + requestDto.getEmail());
+        }
         Patient patient = PatientMapper.toEntity(requestDto);
         Patient savedPatient = patientRepo.save(patient);
         return PatientMapper.toDto(savedPatient);
