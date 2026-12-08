@@ -4,7 +4,7 @@ Content-Type: application/json
 
 {
   "name": "John Cena",
-  "email": "john.cena@example.com",
+  "email": "test@example.com",
   "address": "123 Main St, Anytown",
   "dateOfBirth": "1990-01-01",
   "registeredDate": "2023-01-01"
