@@ -6,6 +6,5 @@ Content-Type: application/json
   "name": "Isabella Walker",
   "email": "isabella.walker@example.com",
   "address": "789 Willow St, Cape Town",
-  "dateOfBirth": "1987-10-17",
-  "registeredDate": "2023-01-01"
+  "dateOfBirth": "1987-10-17"
 }
