@@ -41,6 +41,10 @@ public class PatientService {
                 () -> new PatientNotFoundException("Patient not found with id: " + id)
         );
 
+        if (patientRepo.existsByEmailAndIdNot(requestDto.getEmail(), id)) {
+            throw new EmailAlreadyExistsException("Email already exists: " + requestDto.getEmail());
+        }
+
         existingPatient.setName(requestDto.getName());
         existingPatient.setEmail(requestDto.getEmail());
         existingPatient.setAddress(requestDto.getAddress());
@@ -48,5 +52,12 @@ public class PatientService {
 
         Patient updatedPatient = patientRepo.save(existingPatient);
         return PatientMapper.toDto(updatedPatient);
+    }
+
+    public void deletePatient(UUID id) {
+        if (!patientRepo.existsById(id)) {
+            throw new PatientNotFoundException("Patient not found with id: " + id);
+        }
+        patientRepo.deleteById(id);
     }
 }
